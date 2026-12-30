@@ -1,0 +1,32 @@
+{
+    "channel_names": {
+        "0": "T1",
+        "1": "T1c",
+        "2": "T2",
+        "3": "FLAIR"
+    },
+    "labels": {
+        "background": 0,
+        "whole_tumor": [
+            1,
+            2,
+            3
+        ],
+        "tumor_core": [
+            1,
+            3
+        ],
+        "enhancing_tumor": [
+            3
+        ]
+    },
+    "regions_class_order": [
+        2,
+        1,
+        3
+    ],
+    "numTraining": 457,
+    "file_ending": ".nii.gz",
+    "name": "PixelsToPrognosis_R2",
+    "description": "Glioma MRI (T1, T1c, T2, FLAIR); labels 1 NCR, 2 ED, 3 ET; region-based training WT/TC/ET"
+}

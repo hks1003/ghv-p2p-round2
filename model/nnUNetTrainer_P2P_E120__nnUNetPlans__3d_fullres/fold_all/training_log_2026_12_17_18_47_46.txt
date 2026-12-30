@@ -1,0 +1,1077 @@
+
+#######################################################################
+Please cite the following paper when using nnU-Net:
+Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature methods, 18(2), 203-211.
+#######################################################################
+ 
+2026-12-17 18:47:47.544856: do_dummy_2d_data_aug: False 
+
+This is the configuration used by this training:
+Configuration name: 3d_fullres
+ {'data_identifier': 'nnUNetPlans_3d_fullres', 'preprocessor_name': 'DefaultPreprocessor', 'batch_size': 2, 'patch_size': [128, 160, 112], 'median_image_size_in_voxels': [140.0, 172.0, 137.0], 'spacing': [1.0, 1.0, 1.0], 'normalization_schemes': ['ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization'], 'use_mask_for_norm': [True, True, True, True], 'resampling_fn_data': 'resample_data_or_seg_to_shape', 'resampling_fn_seg': 'resample_data_or_seg_to_shape', 'resampling_fn_data_kwargs': {'is_seg': False, 'order': 3, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_seg_kwargs': {'is_seg': True, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_probabilities': 'resample_data_or_seg_to_shape', 'resampling_fn_probabilities_kwargs': {'is_seg': False, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'architecture': {'network_class_name': 'dynamic_network_architectures.architectures.unet.PlainConvUNet', 'arch_kwargs': {'n_stages': 6, 'features_per_stage': [32, 64, 128, 256, 320, 320], 'conv_op': 'torch.nn.modules.conv.Conv3d', 'kernel_sizes': [[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]], 'strides': [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 1]], 'n_conv_per_stage': [2, 2, 2, 2, 2, 2], 'n_conv_per_stage_decoder': [2, 2, 2, 2, 2], 'conv_bias': True, 'norm_op': 'torch.nn.modules.instancenorm.InstanceNorm3d', 'norm_op_kwargs': {'eps': 1e-05, 'affine': True}, 'dropout_op': None, 'dropout_op_kwargs': None, 'nonlin': 'torch.nn.LeakyReLU', 'nonlin_kwargs': {'inplace': True}}, '_kw_requires_import': ['conv_op', 'norm_op', 'dropout_op', 'nonlin']}, 'batch_dice': False} 
+ 
+These are the global plan.json settings:
+ {'dataset_name': 'Dataset501_P2P', 'plans_name': 'nnUNetPlans', 'original_median_spacing_after_transp': [1.0, 1.0, 1.0], 'original_median_shape_after_transp': [140, 172, 137], 'image_reader_writer': 'SimpleITKIO', 'transpose_forward': [0, 1, 2], 'transpose_backward': [0, 1, 2], 'experiment_planner_used': 'ExperimentPlanner', 'label_manager': 'LabelManager', 'foreground_intensity_properties_per_channel': {'0': {'max': 100487.5078125, 'mean': 1043.826171875, 'median': 418.0, 'min': 0.0, 'percentile_00_5': 91.0, 'percentile_99_5': 9686.0, 'std': 3132.151123046875}, '1': {'max': 1905559.25, 'mean': 2651.912841796875, 'median': 603.0, 'min': 0.0, 'percentile_00_5': 60.0, 'percentile_99_5': 9975.0, 'std': 30836.6015625}, '2': {'max': 4438107.0, 'mean': 4206.53369140625, 'median': 734.0, 'min': 0.0, 'percentile_00_5': 130.0, 'percentile_99_5': 14155.0, 'std': 74630.0234375}, '3': {'max': 580014.3125, 'mean': 1257.7886962890625, 'median': 536.0, 'min': 0.0, 'percentile_00_5': 100.0, 'percentile_99_5': 18040.0, 'std': 7462.7998046875}}} 
+ 
+2026-12-17 18:47:52.494977: Unable to plot network architecture: 
+2026-12-17 18:47:52.495269: No module named 'hiddenlayer' 
+2026-12-17 18:48:14.772167: P2P session 1 starts at epoch 0, seed 2027, budget 8.9 h 
+2026-12-17 18:48:14.773684:  
+2026-12-17 18:48:14.773955: Epoch 0 
+2026-12-17 18:48:14.774162: Current learning rate: 0.01 
+2026-12-17 18:52:10.601935: train_loss -0.4108 
+2026-12-17 18:52:10.602454: val_loss -0.6352 
+2026-12-17 18:52:10.602794: Pseudo dice [np.float32(0.8108), np.float32(0.7013), np.float32(0.782)] 
+2026-12-17 18:52:10.603143: Epoch time: 235.83 s 
+2026-12-17 18:52:10.885885: Yayy! New best EMA pseudo Dice: 0.7646999955177307 
+2026-12-17 18:52:12.384667: P2P GPU time so far (all sessions): 0.072 h 
+2026-12-17 18:52:12.385925:  
+2026-12-17 18:52:12.386342: Epoch 1 
+2026-12-17 18:52:12.386539: Current learning rate: 0.00992 
+2026-12-17 18:56:04.624806: train_loss -0.6612 
+2026-12-17 18:56:04.625596: val_loss -0.6758 
+2026-12-17 18:56:04.625795: Pseudo dice [np.float32(0.8615), np.float32(0.7883), np.float32(0.7887)] 
+2026-12-17 18:56:04.625964: Epoch time: 232.24 s 
+2026-12-17 18:56:04.967760: Yayy! New best EMA pseudo Dice: 0.7695000171661377 
+2026-12-17 18:56:06.697541: P2P GPU time so far (all sessions): 0.137 h 
+2026-12-17 18:56:06.698803:  
+2026-12-17 18:56:06.698941: Epoch 2 
+2026-12-17 18:56:06.699082: Current learning rate: 0.00985 
+2026-12-17 18:59:58.845095: train_loss -0.6896 
+2026-12-17 18:59:58.845942: val_loss -0.705 
+2026-12-17 18:59:58.846266: Pseudo dice [np.float32(0.8782), np.float32(0.7999), np.float32(0.8301)] 
+2026-12-17 18:59:58.846470: Epoch time: 232.15 s 
+2026-12-17 18:59:59.188087: Yayy! New best EMA pseudo Dice: 0.776199996471405 
+2026-12-17 19:00:00.873235: P2P GPU time so far (all sessions): 0.202 h 
+2026-12-17 19:00:00.874729:  
+2026-12-17 19:00:00.875112: Epoch 3 
+2026-12-17 19:00:00.875387: Current learning rate: 0.00977 
+2026-12-17 19:03:53.352520: train_loss -0.7075 
+2026-12-17 19:03:53.353155: val_loss -0.7224 
+2026-12-17 19:03:53.353459: Pseudo dice [np.float32(0.8859), np.float32(0.784), np.float32(0.8405)] 
+2026-12-17 19:03:53.353768: Epoch time: 232.48 s 
+2026-12-17 19:03:53.711729: Yayy! New best EMA pseudo Dice: 0.7821999788284302 
+2026-12-17 19:03:55.417361: P2P GPU time so far (all sessions): 0.267 h 
+2026-12-17 19:03:55.418921:  
+2026-12-17 19:03:55.419229: Epoch 4 
+2026-12-17 19:03:55.419497: Current learning rate: 0.0097 
+2026-12-17 19:07:47.725594: train_loss -0.7391 
+2026-12-17 19:07:47.726463: val_loss -0.7081 
+2026-12-17 19:07:47.726844: Pseudo dice [np.float32(0.877), np.float32(0.7849), np.float32(0.8086)] 
+2026-12-17 19:07:47.727032: Epoch time: 232.31 s 
+2026-12-17 19:07:48.084980: Yayy! New best EMA pseudo Dice: 0.7864000201225281 
+2026-12-17 19:07:49.818732: P2P GPU time so far (all sessions): 0.332 h 
+2026-12-17 19:07:49.820017:  
+2026-12-17 19:07:49.820396: Epoch 5 
+2026-12-17 19:07:49.820541: Current learning rate: 0.00962 
+2026-12-17 19:11:42.338876: train_loss -0.7249 
+2026-12-17 19:11:42.339665: val_loss -0.6834 
+2026-12-17 19:11:42.339958: Pseudo dice [np.float32(0.8505), np.float32(0.7309), np.float32(0.8136)] 
+2026-12-17 19:11:42.340322: Epoch time: 232.52 s 
+2026-12-17 19:11:42.678780: Yayy! New best EMA pseudo Dice: 0.7875999808311462 
+2026-12-17 19:11:44.428427: P2P GPU time so far (all sessions): 0.397 h 
+2026-12-17 19:11:44.429994:  
+2026-12-17 19:11:44.430263: Epoch 6 
+2026-12-17 19:11:44.430432: Current learning rate: 0.00955 
+2026-12-17 19:15:36.619458: train_loss -0.7287 
+2026-12-17 19:15:36.620022: val_loss -0.721 
+2026-12-17 19:15:36.620213: Pseudo dice [np.float32(0.8717), np.float32(0.8422), np.float32(0.8571)] 
+2026-12-17 19:15:36.620406: Epoch time: 232.19 s 
+2026-12-17 19:15:36.978904: Yayy! New best EMA pseudo Dice: 0.7944999933242798 
+2026-12-17 19:15:38.683899: P2P GPU time so far (all sessions): 0.462 h 
+2026-12-17 19:15:38.685150:  
+2026-12-17 19:15:38.685376: Epoch 7 
+2026-12-17 19:15:38.685513: Current learning rate: 0.00947 
+2026-12-17 19:19:30.966765: train_loss -0.7403 
+2026-12-17 19:19:30.967268: val_loss -0.7654 
+2026-12-17 19:19:30.967703: Pseudo dice [np.float32(0.8914), np.float32(0.8693), np.float32(0.856)] 
+2026-12-17 19:19:30.968283: Epoch time: 232.28 s 
+2026-12-17 19:19:31.361544: Yayy! New best EMA pseudo Dice: 0.802299976348877 
+2026-12-17 19:19:33.095854: P2P GPU time so far (all sessions): 0.527 h 
+2026-12-17 19:19:33.097328:  
+2026-12-17 19:19:33.097495: Epoch 8 
+2026-12-17 19:19:33.097651: Current learning rate: 0.0094 
+2026-12-17 19:23:26.379738: train_loss -0.7589 
+2026-12-17 19:23:26.380471: val_loss -0.7764 
+2026-12-17 19:23:26.380831: Pseudo dice [np.float32(0.9027), np.float32(0.8579), np.float32(0.8476)] 
+2026-12-17 19:23:26.381008: Epoch time: 233.28 s 
+2026-12-17 19:23:26.717796: Yayy! New best EMA pseudo Dice: 0.8090000152587891 
+2026-12-17 19:23:28.444980: P2P GPU time so far (all sessions): 0.593 h 
+2026-12-17 19:23:28.446470:  
+2026-12-17 19:23:28.446672: Epoch 9 
+2026-12-17 19:23:28.446848: Current learning rate: 0.00932 
+2026-12-17 19:27:21.616458: train_loss -0.7196 
+2026-12-17 19:27:21.617146: val_loss -0.7075 
+2026-12-17 19:27:21.617422: Pseudo dice [np.float32(0.8965), np.float32(0.7549), np.float32(0.838)] 
+2026-12-17 19:27:21.617631: Epoch time: 233.17 s 
+2026-12-17 19:27:22.006285: Yayy! New best EMA pseudo Dice: 0.8111000061035156 
+2026-12-17 19:27:23.766737: P2P GPU time so far (all sessions): 0.658 h 
+2026-12-17 19:27:23.768054:  
+2026-12-17 19:27:23.768305: Epoch 10 
+2026-12-17 19:27:23.768519: Current learning rate: 0.00925 
+2026-12-17 19:31:16.710808: train_loss -0.7484 
+2026-12-17 19:31:16.711392: val_loss -0.7482 
+2026-12-17 19:31:16.711811: Pseudo dice [np.float32(0.8985), np.float32(0.8627), np.float32(0.8448)] 
+2026-12-17 19:31:16.711985: Epoch time: 232.94 s 
+2026-12-17 19:31:17.059123: Yayy! New best EMA pseudo Dice: 0.8167999982833862 
+2026-12-17 19:31:18.750943: P2P GPU time so far (all sessions): 0.723 h 
+2026-12-17 19:31:18.752556:  
+2026-12-17 19:31:18.752752: Epoch 11 
+2026-12-17 19:31:18.752896: Current learning rate: 0.00917 
+2026-12-17 19:35:11.778527: train_loss -0.7536 
+2026-12-17 19:35:11.779258: val_loss -0.7679 
+2026-12-17 19:35:11.779474: Pseudo dice [np.float32(0.9053), np.float32(0.8588), np.float32(0.8479)] 
+2026-12-17 19:35:11.779619: Epoch time: 233.03 s 
+2026-12-17 19:35:12.115886: Yayy! New best EMA pseudo Dice: 0.8222000002861023 
+2026-12-17 19:35:13.781200: P2P GPU time so far (all sessions): 0.789 h 
+2026-12-17 19:35:13.782630:  
+2026-12-17 19:35:13.782774: Epoch 12 
+2026-12-17 19:35:13.782997: Current learning rate: 0.0091 
+2026-12-17 19:39:06.797569: train_loss -0.7784 
+2026-12-17 19:39:06.798232: val_loss -0.7891 
+2026-12-17 19:39:06.798581: Pseudo dice [np.float32(0.9106), np.float32(0.8692), np.float32(0.8617)] 
+2026-12-17 19:39:06.798746: Epoch time: 233.02 s 
+2026-12-17 19:39:07.143324: Yayy! New best EMA pseudo Dice: 0.828000009059906 
+2026-12-17 19:39:08.832312: P2P GPU time so far (all sessions): 0.854 h 
+2026-12-17 19:39:08.833846:  
+2026-12-17 19:39:08.833997: Epoch 13 
+2026-12-17 19:39:08.834154: Current learning rate: 0.00902 
+2026-12-17 19:43:01.872809: train_loss -0.7499 
+2026-12-17 19:43:01.873243: val_loss -0.7667 
+2026-12-17 19:43:01.873562: Pseudo dice [np.float32(0.8992), np.float32(0.8558), np.float32(0.8713)] 
+2026-12-17 19:43:01.873830: Epoch time: 233.04 s 
+2026-12-17 19:43:02.221479: Yayy! New best EMA pseudo Dice: 0.8327999711036682 
+2026-12-17 19:43:04.486853: P2P GPU time so far (all sessions): 0.919 h 
+2026-12-17 19:43:04.488279:  
+2026-12-17 19:43:04.488496: Epoch 14 
+2026-12-17 19:43:04.488767: Current learning rate: 0.00894 
+2026-12-17 19:46:57.776466: train_loss -0.7614 
+2026-12-17 19:46:57.777024: val_loss -0.7507 
+2026-12-17 19:46:57.777685: Pseudo dice [np.float32(0.8901), np.float32(0.8552), np.float32(0.867)] 
+2026-12-17 19:46:57.777879: Epoch time: 233.29 s 
+2026-12-17 19:46:58.118018: Yayy! New best EMA pseudo Dice: 0.8366000056266785 
+2026-12-17 19:46:59.896078: P2P GPU time so far (all sessions): 0.985 h 
+2026-12-17 19:46:59.897519:  
+2026-12-17 19:46:59.897893: Epoch 15 
+2026-12-17 19:46:59.898157: Current learning rate: 0.00887 
+2026-12-17 19:50:52.884539: train_loss -0.7723 
+2026-12-17 19:50:52.884974: val_loss -0.7934 
+2026-12-17 19:50:52.885275: Pseudo dice [np.float32(0.9067), np.float32(0.8823), np.float32(0.8772)] 
+2026-12-17 19:50:52.885655: Epoch time: 232.99 s 
+2026-12-17 19:50:53.236820: Yayy! New best EMA pseudo Dice: 0.8417999744415283 
+2026-12-17 19:50:55.009334: P2P GPU time so far (all sessions): 1.050 h 
+2026-12-17 19:50:55.010815:  
+2026-12-17 19:50:55.011030: Epoch 16 
+2026-12-17 19:50:55.011180: Current learning rate: 0.00879 
+2026-12-17 19:54:49.267122: train_loss -0.777 
+2026-12-17 19:54:49.267769: val_loss -0.7893 
+2026-12-17 19:54:49.268020: Pseudo dice [np.float32(0.9028), np.float32(0.8689), np.float32(0.8921)] 
+2026-12-17 19:54:49.268391: Epoch time: 234.26 s 
+2026-12-17 19:54:49.619031: Yayy! New best EMA pseudo Dice: 0.8464000225067139 
+2026-12-17 19:54:51.336709: P2P GPU time so far (all sessions): 1.116 h 
+2026-12-17 19:54:51.338075:  
+2026-12-17 19:54:51.338425: Epoch 17 
+2026-12-17 19:54:51.338574: Current learning rate: 0.00872 
+2026-12-17 19:58:45.371419: train_loss -0.7734 
+2026-12-17 19:58:45.372069: val_loss -0.796 
+2026-12-17 19:58:45.372337: Pseudo dice [np.float32(0.8931), np.float32(0.8487), np.float32(0.8661)] 
+2026-12-17 19:58:45.372624: Epoch time: 234.03 s 
+2026-12-17 19:58:45.713409: Yayy! New best EMA pseudo Dice: 0.8486999869346619 
+2026-12-17 19:58:47.575645: P2P GPU time so far (all sessions): 1.181 h 
+2026-12-17 19:58:47.577245:  
+2026-12-17 19:58:47.577499: Epoch 18 
+2026-12-17 19:58:47.577663: Current learning rate: 0.00864 
+2026-12-17 20:02:41.762834: train_loss -0.7758 
+2026-12-17 20:02:41.763398: val_loss -0.8048 
+2026-12-17 20:02:41.763790: Pseudo dice [np.float32(0.9122), np.float32(0.8954), np.float32(0.8802)] 
+2026-12-17 20:02:41.764019: Epoch time: 234.19 s 
+2026-12-17 20:02:42.118740: Yayy! New best EMA pseudo Dice: 0.8533999919891357 
+2026-12-17 20:02:43.909045: P2P GPU time so far (all sessions): 1.247 h 
+2026-12-17 20:02:43.910349:  
+2026-12-17 20:02:43.910561: Epoch 19 
+2026-12-17 20:02:43.910717: Current learning rate: 0.00856 
+2026-12-17 20:06:38.162850: train_loss -0.7737 
+2026-12-17 20:06:38.163327: val_loss -0.7456 
+2026-12-17 20:06:38.163497: Pseudo dice [np.float32(0.8998), np.float32(0.8408), np.float32(0.8327)] 
+2026-12-17 20:06:38.163638: Epoch time: 234.25 s 
+2026-12-17 20:06:38.532487: Yayy! New best EMA pseudo Dice: 0.8539000153541565 
+2026-12-17 20:06:40.255444: P2P GPU time so far (all sessions): 1.313 h 
+2026-12-17 20:06:40.256950:  
+2026-12-17 20:06:40.257085: Epoch 20 
+2026-12-17 20:06:40.257277: Current learning rate: 0.00849 
+2026-12-17 20:10:34.185099: train_loss -0.7745 
+2026-12-17 20:10:34.185943: val_loss -0.8069 
+2026-12-17 20:10:34.186122: Pseudo dice [np.float32(0.9283), np.float32(0.8967), np.float32(0.8861)] 
+2026-12-17 20:10:34.186348: Epoch time: 233.93 s 
+2026-12-17 20:10:34.525890: Yayy! New best EMA pseudo Dice: 0.8587999939918518 
+2026-12-17 20:10:36.265904: P2P GPU time so far (all sessions): 1.378 h 
+2026-12-17 20:10:36.267268:  
+2026-12-17 20:10:36.267634: Epoch 21 
+2026-12-17 20:10:36.268075: Current learning rate: 0.00841 
+2026-12-17 20:14:29.550171: train_loss -0.7866 
+2026-12-17 20:14:29.550978: val_loss -0.8077 
+2026-12-17 20:14:29.551152: Pseudo dice [np.float32(0.9165), np.float32(0.8931), np.float32(0.8874)] 
+2026-12-17 20:14:29.551400: Epoch time: 233.28 s 
+2026-12-17 20:14:29.900764: Yayy! New best EMA pseudo Dice: 0.8629000186920166 
+2026-12-17 20:14:31.692803: P2P GPU time so far (all sessions): 1.444 h 
+2026-12-17 20:14:31.694324:  
+2026-12-17 20:14:31.694553: Epoch 22 
+2026-12-17 20:14:31.694696: Current learning rate: 0.00833 
+2026-12-17 20:18:25.023788: train_loss -0.7803 
+2026-12-17 20:18:25.024475: val_loss -0.8273 
+2026-12-17 20:18:25.024870: Pseudo dice [np.float32(0.9154), np.float32(0.9027), np.float32(0.9069)] 
+2026-12-17 20:18:25.025244: Epoch time: 233.33 s 
+2026-12-17 20:18:25.417902: Yayy! New best EMA pseudo Dice: 0.8673999905586243 
+2026-12-17 20:18:27.098892: P2P GPU time so far (all sessions): 1.509 h 
+2026-12-17 20:18:27.100430:  
+2026-12-17 20:18:27.100682: Epoch 23 
+2026-12-17 20:18:27.100913: Current learning rate: 0.00826 
+2026-12-17 20:22:20.193924: train_loss -0.8098 
+2026-12-17 20:22:20.194658: val_loss -0.8024 
+2026-12-17 20:22:20.194981: Pseudo dice [np.float32(0.9206), np.float32(0.8902), np.float32(0.8925)] 
+2026-12-17 20:22:20.195359: Epoch time: 233.09 s 
+2026-12-17 20:22:20.541016: Yayy! New best EMA pseudo Dice: 0.8708000183105469 
+2026-12-17 20:22:22.249942: P2P GPU time so far (all sessions): 1.574 h 
+2026-12-17 20:22:22.251575:  
+2026-12-17 20:22:22.251812: Epoch 24 
+2026-12-17 20:22:22.251966: Current learning rate: 0.00818 
+2026-12-17 20:26:15.425160: train_loss -0.798 
+2026-12-17 20:26:15.425799: val_loss -0.8126 
+2026-12-17 20:26:15.426381: Pseudo dice [np.float32(0.9104), np.float32(0.9174), np.float32(0.8977)] 
+2026-12-17 20:26:15.426570: Epoch time: 233.17 s 
+2026-12-17 20:26:15.765515: Yayy! New best EMA pseudo Dice: 0.8745999932289124 
+2026-12-17 20:26:17.529281: P2P GPU time so far (all sessions): 1.640 h 
+2026-12-17 20:26:17.530674:  
+2026-12-17 20:26:17.531067: Epoch 25 
+2026-12-17 20:26:17.531320: Current learning rate: 0.0081 
+2026-12-17 20:30:10.464944: train_loss -0.8013 
+2026-12-17 20:30:10.465480: val_loss -0.7877 
+2026-12-17 20:30:10.465878: Pseudo dice [np.float32(0.919), np.float32(0.8988), np.float32(0.8843)] 
+2026-12-17 20:30:10.466306: Epoch time: 232.94 s 
+2026-12-17 20:30:10.830848: Yayy! New best EMA pseudo Dice: 0.8772000074386597 
+2026-12-17 20:30:12.587466: P2P GPU time so far (all sessions): 1.705 h 
+2026-12-17 20:30:12.588899:  
+2026-12-17 20:30:12.589106: Epoch 26 
+2026-12-17 20:30:12.589334: Current learning rate: 0.00803 
+2026-12-17 20:34:05.691394: train_loss -0.8022 
+2026-12-17 20:34:05.691802: val_loss -0.8177 
+2026-12-17 20:34:05.691955: Pseudo dice [np.float32(0.9109), np.float32(0.8963), np.float32(0.8735)] 
+2026-12-17 20:34:05.692130: Epoch time: 233.1 s 
+2026-12-17 20:34:06.032436: Yayy! New best EMA pseudo Dice: 0.8787999749183655 
+2026-12-17 20:34:07.732488: P2P GPU time so far (all sessions): 1.770 h 
+2026-12-17 20:34:07.733933:  
+2026-12-17 20:34:07.734165: Epoch 27 
+2026-12-17 20:34:07.734426: Current learning rate: 0.00795 
+2026-12-17 20:38:01.044686: train_loss -0.8006 
+2026-12-17 20:38:01.045448: val_loss -0.8288 
+2026-12-17 20:38:01.046013: Pseudo dice [np.float32(0.9087), np.float32(0.9127), np.float32(0.8884)] 
+2026-12-17 20:38:01.046401: Epoch time: 233.31 s 
+2026-12-17 20:38:01.430301: Yayy! New best EMA pseudo Dice: 0.8812000155448914 
+2026-12-17 20:38:03.098536: P2P GPU time so far (all sessions): 1.836 h 
+2026-12-17 20:38:03.100097:  
+2026-12-17 20:38:03.100479: Epoch 28 
+2026-12-17 20:38:03.100635: Current learning rate: 0.00787 
+2026-12-17 20:41:56.213747: train_loss -0.7953 
+2026-12-17 20:41:56.214413: val_loss -0.829 
+2026-12-17 20:41:56.214696: Pseudo dice [np.float32(0.9218), np.float32(0.8729), np.float32(0.8837)] 
+2026-12-17 20:41:56.215046: Epoch time: 233.12 s 
+2026-12-17 20:41:56.569911: Yayy! New best EMA pseudo Dice: 0.8823999762535095 
+2026-12-17 20:41:58.302450: P2P GPU time so far (all sessions): 1.901 h 
+2026-12-17 20:41:58.303787:  
+2026-12-17 20:41:58.304027: Epoch 29 
+2026-12-17 20:41:58.304290: Current learning rate: 0.0078 
+2026-12-17 20:45:51.601237: train_loss -0.8115 
+2026-12-17 20:45:51.601685: val_loss -0.8513 
+2026-12-17 20:45:51.601854: Pseudo dice [np.float32(0.9273), np.float32(0.9194), np.float32(0.9012)] 
+2026-12-17 20:45:51.602006: Epoch time: 233.3 s 
+2026-12-17 20:45:51.993428: Yayy! New best EMA pseudo Dice: 0.8858000040054321 
+2026-12-17 20:45:53.717461: P2P GPU time so far (all sessions): 1.966 h 
+2026-12-17 20:45:53.719035:  
+2026-12-17 20:45:53.719264: Epoch 30 
+2026-12-17 20:45:53.719673: Current learning rate: 0.00772 
+2026-12-17 20:49:47.804577: train_loss -0.8179 
+2026-12-17 20:49:47.806322: val_loss -0.8279 
+2026-12-17 20:49:47.807074: Pseudo dice [np.float32(0.9253), np.float32(0.9035), np.float32(0.8881)] 
+2026-12-17 20:49:47.807638: Epoch time: 234.09 s 
+2026-12-17 20:49:48.173364: Yayy! New best EMA pseudo Dice: 0.8877000212669373 
+2026-12-17 20:49:49.883768: P2P GPU time so far (all sessions): 2.032 h 
+2026-12-17 20:49:49.885279:  
+2026-12-17 20:49:49.885663: Epoch 31 
+2026-12-17 20:49:49.885846: Current learning rate: 0.00764 
+2026-12-17 20:53:43.989967: train_loss -0.8177 
+2026-12-17 20:53:43.990649: val_loss -0.842 
+2026-12-17 20:53:43.990852: Pseudo dice [np.float32(0.9202), np.float32(0.9099), np.float32(0.9094)] 
+2026-12-17 20:53:43.991166: Epoch time: 234.11 s 
+2026-12-17 20:53:44.348029: Yayy! New best EMA pseudo Dice: 0.8902999758720398 
+2026-12-17 20:53:46.116670: P2P GPU time so far (all sessions): 2.098 h 
+2026-12-17 20:53:46.118114:  
+2026-12-17 20:53:46.118511: Epoch 32 
+2026-12-17 20:53:46.118876: Current learning rate: 0.00756 
+2026-12-17 20:57:40.080456: train_loss -0.828 
+2026-12-17 20:57:40.081218: val_loss -0.814 
+2026-12-17 20:57:40.081571: Pseudo dice [np.float32(0.9224), np.float32(0.8853), np.float32(0.8995)] 
+2026-12-17 20:57:40.081951: Epoch time: 233.96 s 
+2026-12-17 20:57:40.451814: Yayy! New best EMA pseudo Dice: 0.8914999961853027 
+2026-12-17 20:57:42.275860: P2P GPU time so far (all sessions): 2.163 h 
+2026-12-17 20:57:42.277318:  
+2026-12-17 20:57:42.277698: Epoch 33 
+2026-12-17 20:57:42.277862: Current learning rate: 0.00749 
+2026-12-17 21:01:36.485087: train_loss -0.814 
+2026-12-17 21:01:36.485728: val_loss -0.8328 
+2026-12-17 21:01:36.486067: Pseudo dice [np.float32(0.9226), np.float32(0.8981), np.float32(0.8952)] 
+2026-12-17 21:01:36.486330: Epoch time: 234.21 s 
+2026-12-17 21:01:36.821657: Yayy! New best EMA pseudo Dice: 0.8928999900817871 
+2026-12-17 21:01:38.546005: P2P GPU time so far (all sessions): 2.229 h 
+2026-12-17 21:01:38.547613:  
+2026-12-17 21:01:38.547759: Epoch 34 
+2026-12-17 21:01:38.547916: Current learning rate: 0.00741 
+2026-12-17 21:05:32.245472: train_loss -0.8272 
+2026-12-17 21:05:32.245915: val_loss -0.8435 
+2026-12-17 21:05:32.246083: Pseudo dice [np.float32(0.9318), np.float32(0.9233), np.float32(0.906)] 
+2026-12-17 21:05:32.246292: Epoch time: 233.7 s 
+2026-12-17 21:05:32.593101: Yayy! New best EMA pseudo Dice: 0.8956000208854675 
+2026-12-17 21:05:34.359278: P2P GPU time so far (all sessions): 2.294 h 
+2026-12-17 21:05:34.360621:  
+2026-12-17 21:05:34.361058: Epoch 35 
+2026-12-17 21:05:34.361291: Current learning rate: 0.00733 
+2026-12-17 21:09:28.059690: train_loss -0.8109 
+2026-12-17 21:09:28.060167: val_loss -0.8341 
+2026-12-17 21:09:28.060432: Pseudo dice [np.float32(0.9201), np.float32(0.9229), np.float32(0.9012)] 
+2026-12-17 21:09:28.060693: Epoch time: 233.7 s 
+2026-12-17 21:09:28.423537: Yayy! New best EMA pseudo Dice: 0.8974999785423279 
+2026-12-17 21:09:30.208585: P2P GPU time so far (all sessions): 2.360 h 
+2026-12-17 21:09:30.210085:  
+2026-12-17 21:09:30.210333: Epoch 36 
+2026-12-17 21:09:30.210603: Current learning rate: 0.00725 
+2026-12-17 21:13:23.760019: train_loss -0.8241 
+2026-12-17 21:13:23.760638: val_loss -0.8579 
+2026-12-17 21:13:23.760910: Pseudo dice [np.float32(0.9335), np.float32(0.936), np.float32(0.9106)] 
+2026-12-17 21:13:23.761086: Epoch time: 233.55 s 
+2026-12-17 21:13:24.111955: Yayy! New best EMA pseudo Dice: 0.9004999995231628 
+2026-12-17 21:13:25.881449: P2P GPU time so far (all sessions): 2.425 h 
+2026-12-17 21:13:25.883043:  
+2026-12-17 21:13:25.883521: Epoch 37 
+2026-12-17 21:13:25.883683: Current learning rate: 0.00718 
+2026-12-17 21:17:20.299559: train_loss -0.8111 
+2026-12-17 21:17:20.300358: val_loss -0.8618 
+2026-12-17 21:17:20.300574: Pseudo dice [np.float32(0.9275), np.float32(0.9324), np.float32(0.8987)] 
+2026-12-17 21:17:20.300738: Epoch time: 234.42 s 
+2026-12-17 21:17:20.660990: Yayy! New best EMA pseudo Dice: 0.902400016784668 
+2026-12-17 21:17:23.140617: P2P GPU time so far (all sessions): 2.491 h 
+2026-12-17 21:17:23.142020:  
+2026-12-17 21:17:23.142153: Epoch 38 
+2026-12-17 21:17:23.142354: Current learning rate: 0.0071 
+2026-12-17 21:21:17.583557: train_loss -0.8395 
+2026-12-17 21:21:17.584376: val_loss -0.8307 
+2026-12-17 21:21:17.584720: Pseudo dice [np.float32(0.9211), np.float32(0.9072), np.float32(0.901)] 
+2026-12-17 21:21:17.584979: Epoch time: 234.44 s 
+2026-12-17 21:21:17.934370: Yayy! New best EMA pseudo Dice: 0.9031000137329102 
+2026-12-17 21:21:19.661563: P2P GPU time so far (all sessions): 2.557 h 
+2026-12-17 21:21:19.662882:  
+2026-12-17 21:21:19.663123: Epoch 39 
+2026-12-17 21:21:19.663415: Current learning rate: 0.00702 
+2026-12-17 21:25:14.419511: train_loss -0.8357 
+2026-12-17 21:25:14.420343: val_loss -0.8468 
+2026-12-17 21:25:14.420638: Pseudo dice [np.float32(0.9378), np.float32(0.9217), np.float32(0.9026)] 
+2026-12-17 21:25:14.420826: Epoch time: 234.76 s 
+2026-12-17 21:25:14.772329: Yayy! New best EMA pseudo Dice: 0.9049000144004822 
+2026-12-17 21:25:16.558590: P2P GPU time so far (all sessions): 2.623 h 
+2026-12-17 21:25:16.560011:  
+2026-12-17 21:25:16.560481: Epoch 40 
+2026-12-17 21:25:16.560631: Current learning rate: 0.00694 
+2026-12-17 21:29:11.535788: train_loss -0.824 
+2026-12-17 21:29:11.536605: val_loss -0.8271 
+2026-12-17 21:29:11.536808: Pseudo dice [np.float32(0.9311), np.float32(0.9161), np.float32(0.9058)] 
+2026-12-17 21:29:11.536967: Epoch time: 234.98 s 
+2026-12-17 21:29:11.887750: Yayy! New best EMA pseudo Dice: 0.9060999751091003 
+2026-12-17 21:29:13.686905: P2P GPU time so far (all sessions): 2.689 h 
+2026-12-17 21:29:13.688385:  
+2026-12-17 21:29:13.688569: Epoch 41 
+2026-12-17 21:29:13.688705: Current learning rate: 0.00686 
+2026-12-17 21:33:08.395890: train_loss -0.8266 
+2026-12-17 21:33:08.396523: val_loss -0.8237 
+2026-12-17 21:33:08.396797: Pseudo dice [np.float32(0.9251), np.float32(0.9071), np.float32(0.9031)] 
+2026-12-17 21:33:08.396967: Epoch time: 234.71 s 
+2026-12-17 21:33:08.738109: Yayy! New best EMA pseudo Dice: 0.9067000150680542 
+2026-12-17 21:33:10.406023: P2P GPU time so far (all sessions): 2.754 h 
+2026-12-17 21:33:10.407606:  
+2026-12-17 21:33:10.407961: Epoch 42 
+2026-12-17 21:33:10.408107: Current learning rate: 0.00679 
+2026-12-17 21:37:05.131719: train_loss -0.8353 
+2026-12-17 21:37:05.132476: val_loss -0.8299 
+2026-12-17 21:37:05.132659: Pseudo dice [np.float32(0.9233), np.float32(0.9171), np.float32(0.8987)] 
+2026-12-17 21:37:05.132833: Epoch time: 234.73 s 
+2026-12-17 21:37:05.468848: Yayy! New best EMA pseudo Dice: 0.9072999954223633 
+2026-12-17 21:37:07.110992: P2P GPU time so far (all sessions): 2.820 h 
+2026-12-17 21:37:07.112556:  
+2026-12-17 21:37:07.112803: Epoch 43 
+2026-12-17 21:37:07.112998: Current learning rate: 0.00671 
+2026-12-17 21:41:01.890121: train_loss -0.8367 
+2026-12-17 21:41:01.890868: val_loss -0.844 
+2026-12-17 21:41:01.891140: Pseudo dice [np.float32(0.9236), np.float32(0.9269), np.float32(0.9085)] 
+2026-12-17 21:41:01.891531: Epoch time: 234.78 s 
+2026-12-17 21:41:02.242079: Yayy! New best EMA pseudo Dice: 0.9085999727249146 
+2026-12-17 21:41:03.972410: P2P GPU time so far (all sessions): 2.886 h 
+2026-12-17 21:41:03.973747:  
+2026-12-17 21:41:03.973961: Epoch 44 
+2026-12-17 21:41:03.974168: Current learning rate: 0.00663 
+2026-12-17 21:44:59.095371: train_loss -0.8419 
+2026-12-17 21:44:59.095825: val_loss -0.8489 
+2026-12-17 21:44:59.096291: Pseudo dice [np.float32(0.9436), np.float32(0.928), np.float32(0.9101)] 
+2026-12-17 21:44:59.096574: Epoch time: 235.12 s 
+2026-12-17 21:44:59.435363: Yayy! New best EMA pseudo Dice: 0.9103999733924866 
+2026-12-17 21:45:01.171882: P2P GPU time so far (all sessions): 2.952 h 
+2026-12-17 21:45:01.173338:  
+2026-12-17 21:45:01.173883: Epoch 45 
+2026-12-17 21:45:01.174057: Current learning rate: 0.00655 
+2026-12-17 21:48:56.309355: train_loss -0.8415 
+2026-12-17 21:48:56.310011: val_loss -0.8464 
+2026-12-17 21:48:56.310317: Pseudo dice [np.float32(0.9355), np.float32(0.9334), np.float32(0.9043)] 
+2026-12-17 21:48:56.310493: Epoch time: 235.14 s 
+2026-12-17 21:48:56.646978: Yayy! New best EMA pseudo Dice: 0.9118000268936157 
+2026-12-17 21:48:58.394464: P2P GPU time so far (all sessions): 3.018 h 
+2026-12-17 21:48:58.395793:  
+2026-12-17 21:48:58.395928: Epoch 46 
+2026-12-17 21:48:58.396253: Current learning rate: 0.00647 
+2026-12-17 21:52:54.217623: train_loss -0.8404 
+2026-12-17 21:52:54.218150: val_loss -0.8426 
+2026-12-17 21:52:54.218495: Pseudo dice [np.float32(0.9313), np.float32(0.8982), np.float32(0.8975)] 
+2026-12-17 21:52:54.218960: Epoch time: 235.82 s 
+2026-12-17 21:52:55.973026: P2P GPU time so far (all sessions): 3.084 h 
+2026-12-17 21:52:55.974475:  
+2026-12-17 21:52:55.974705: Epoch 47 
+2026-12-17 21:52:55.974874: Current learning rate: 0.00639 
+2026-12-17 21:56:51.886581: train_loss -0.8289 
+2026-12-17 21:56:51.887317: val_loss -0.8369 
+2026-12-17 21:56:51.887553: Pseudo dice [np.float32(0.9273), np.float32(0.9025), np.float32(0.903)] 
+2026-12-17 21:56:51.887701: Epoch time: 235.91 s 
+2026-12-17 21:56:53.622910: P2P GPU time so far (all sessions): 3.150 h 
+2026-12-17 21:56:53.624382:  
+2026-12-17 21:56:53.624673: Epoch 48 
+2026-12-17 21:56:53.625007: Current learning rate: 0.00631 
+2026-12-17 22:00:48.996939: train_loss -0.8311 
+2026-12-17 22:00:48.997971: val_loss -0.8504 
+2026-12-17 22:00:48.998142: Pseudo dice [np.float32(0.9295), np.float32(0.9196), np.float32(0.9047)] 
+2026-12-17 22:00:48.998368: Epoch time: 235.37 s 
+2026-12-17 22:00:49.331193: Yayy! New best EMA pseudo Dice: 0.9121000170707703 
+2026-12-17 22:00:50.987899: P2P GPU time so far (all sessions): 3.216 h 
+2026-12-17 22:00:50.989423:  
+2026-12-17 22:00:50.989798: Epoch 49 
+2026-12-17 22:00:50.990003: Current learning rate: 0.00624 
+2026-12-17 22:04:47.072509: train_loss -0.8357 
+2026-12-17 22:04:47.073215: val_loss -0.8482 
+2026-12-17 22:04:47.073435: Pseudo dice [np.float32(0.93), np.float32(0.9371), np.float32(0.9091)] 
+2026-12-17 22:04:47.073596: Epoch time: 236.08 s 
+2026-12-17 22:04:47.410908: Yayy! New best EMA pseudo Dice: 0.9135000109672546 
+2026-12-17 22:04:49.150461: P2P GPU time so far (all sessions): 3.282 h 
+2026-12-17 22:04:49.151784:  
+2026-12-17 22:04:49.151917: Epoch 50 
+2026-12-17 22:04:49.152119: Current learning rate: 0.00616 
+2026-12-17 22:08:44.627131: train_loss -0.8269 
+2026-12-17 22:08:44.627719: val_loss -0.8445 
+2026-12-17 22:08:44.627886: Pseudo dice [np.float32(0.9176), np.float32(0.9155), np.float32(0.9036)] 
+2026-12-17 22:08:44.628056: Epoch time: 235.48 s 
+2026-12-17 22:08:46.447604: P2P GPU time so far (all sessions): 3.348 h 
+2026-12-17 22:08:46.449250:  
+2026-12-17 22:08:46.449623: Epoch 51 
+2026-12-17 22:08:46.449836: Current learning rate: 0.00608 
+2026-12-17 22:12:40.812696: train_loss -0.837 
+2026-12-17 22:12:40.813642: val_loss -0.8342 
+2026-12-17 22:12:40.814122: Pseudo dice [np.float32(0.9316), np.float32(0.9021), np.float32(0.9144)] 
+2026-12-17 22:12:40.814525: Epoch time: 234.36 s 
+2026-12-17 22:12:41.180737: Yayy! New best EMA pseudo Dice: 0.9136000275611877 
+2026-12-17 22:12:42.940750: P2P GPU time so far (all sessions): 3.413 h 
+2026-12-17 22:12:42.942441:  
+2026-12-17 22:12:42.942574: Epoch 52 
+2026-12-17 22:12:42.942711: Current learning rate: 0.006 
+2026-12-17 22:16:36.905829: train_loss -0.8385 
+2026-12-17 22:16:36.906729: val_loss -0.8262 
+2026-12-17 22:16:36.906935: Pseudo dice [np.float32(0.9233), np.float32(0.9079), np.float32(0.8995)] 
+2026-12-17 22:16:36.907094: Epoch time: 233.96 s 
+2026-12-17 22:16:38.628733: P2P GPU time so far (all sessions): 3.479 h 
+2026-12-17 22:16:38.630080:  
+2026-12-17 22:16:38.630465: Epoch 53 
+2026-12-17 22:16:38.630624: Current learning rate: 0.00592 
+2026-12-17 22:20:32.545714: train_loss -0.8442 
+2026-12-17 22:20:32.546136: val_loss -0.8275 
+2026-12-17 22:20:32.546339: Pseudo dice [np.float32(0.9321), np.float32(0.8998), np.float32(0.9026)] 
+2026-12-17 22:20:32.546764: Epoch time: 233.92 s 
+2026-12-17 22:20:34.310502: P2P GPU time so far (all sessions): 3.544 h 
+2026-12-17 22:20:34.312124:  
+2026-12-17 22:20:34.312538: Epoch 54 
+2026-12-17 22:20:34.312702: Current learning rate: 0.00584 
+2026-12-17 22:24:28.159310: train_loss -0.839 
+2026-12-17 22:24:28.160222: val_loss -0.8567 
+2026-12-17 22:24:28.160459: Pseudo dice [np.float32(0.9282), np.float32(0.9304), np.float32(0.909)] 
+2026-12-17 22:24:28.160727: Epoch time: 233.85 s 
+2026-12-17 22:24:28.498785: Yayy! New best EMA pseudo Dice: 0.9139999747276306 
+2026-12-17 22:24:30.124164: P2P GPU time so far (all sessions): 3.610 h 
+2026-12-17 22:24:30.125537:  
+2026-12-17 22:24:30.125841: Epoch 55 
+2026-12-17 22:24:30.126100: Current learning rate: 0.00576 
+2026-12-17 22:28:24.622214: train_loss -0.834 
+2026-12-17 22:28:24.622861: val_loss -0.8517 
+2026-12-17 22:28:24.623170: Pseudo dice [np.float32(0.9404), np.float32(0.92), np.float32(0.9131)] 
+2026-12-17 22:28:24.623396: Epoch time: 234.5 s 
+2026-12-17 22:28:24.973672: Yayy! New best EMA pseudo Dice: 0.9150999784469604 
+2026-12-17 22:28:26.641840: P2P GPU time so far (all sessions): 3.676 h 
+2026-12-17 22:28:26.643352:  
+2026-12-17 22:28:26.643639: Epoch 56 
+2026-12-17 22:28:26.643935: Current learning rate: 0.00568 
+2026-12-17 22:32:20.661709: train_loss -0.8483 
+2026-12-17 22:32:20.662293: val_loss -0.8429 
+2026-12-17 22:32:20.662526: Pseudo dice [np.float32(0.944), np.float32(0.9216), np.float32(0.9168)] 
+2026-12-17 22:32:20.662791: Epoch time: 234.02 s 
+2026-12-17 22:32:21.015813: Yayy! New best EMA pseudo Dice: 0.9162999987602234 
+2026-12-17 22:32:22.741931: P2P GPU time so far (all sessions): 3.741 h 
+2026-12-17 22:32:22.743408:  
+2026-12-17 22:32:22.743576: Epoch 57 
+2026-12-17 22:32:22.743972: Current learning rate: 0.0056 
+2026-12-17 22:36:16.957278: train_loss -0.8522 
+2026-12-17 22:36:16.957750: val_loss -0.8618 
+2026-12-17 22:36:16.957910: Pseudo dice [np.float32(0.9374), np.float32(0.9196), np.float32(0.9125)] 
+2026-12-17 22:36:16.958050: Epoch time: 234.22 s 
+2026-12-17 22:36:17.303243: Yayy! New best EMA pseudo Dice: 0.9169999957084656 
+2026-12-17 22:36:18.996381: P2P GPU time so far (all sessions): 3.807 h 
+2026-12-17 22:36:18.997853:  
+2026-12-17 22:36:18.998292: Epoch 58 
+2026-12-17 22:36:18.998610: Current learning rate: 0.00552 
+2026-12-17 22:40:13.153809: train_loss -0.8482 
+2026-12-17 22:40:13.154347: val_loss -0.8277 
+2026-12-17 22:40:13.154663: Pseudo dice [np.float32(0.9314), np.float32(0.9047), np.float32(0.9014)] 
+2026-12-17 22:40:13.155009: Epoch time: 234.16 s 
+2026-12-17 22:40:14.972875: P2P GPU time so far (all sessions): 3.872 h 
+2026-12-17 22:40:14.974554:  
+2026-12-17 22:40:14.974774: Epoch 59 
+2026-12-17 22:40:14.974937: Current learning rate: 0.00544 
+2026-12-17 22:44:09.322766: train_loss -0.8574 
+2026-12-17 22:44:09.323776: val_loss -0.8427 
+2026-12-17 22:44:09.324009: Pseudo dice [np.float32(0.9352), np.float32(0.9313), np.float32(0.9064)] 
+2026-12-17 22:44:09.324328: Epoch time: 234.35 s 
+2026-12-17 22:44:09.662405: Yayy! New best EMA pseudo Dice: 0.9172999858856201 
+2026-12-17 22:44:11.436662: P2P GPU time so far (all sessions): 3.938 h 
+2026-12-17 22:44:11.437999:  
+2026-12-17 22:44:11.438294: Epoch 60 
+2026-12-17 22:44:11.438520: Current learning rate: 0.00536 
+2026-12-17 22:48:06.374167: train_loss -0.8309 
+2026-12-17 22:48:06.374770: val_loss -0.8344 
+2026-12-17 22:48:06.374958: Pseudo dice [np.float32(0.9338), np.float32(0.9125), np.float32(0.9092)] 
+2026-12-17 22:48:06.375123: Epoch time: 234.94 s 
+2026-12-17 22:48:06.725042: Yayy! New best EMA pseudo Dice: 0.9175000190734863 
+2026-12-17 22:48:08.480768: P2P GPU time so far (all sessions): 4.004 h 
+2026-12-17 22:48:08.482277:  
+2026-12-17 22:48:08.482507: Epoch 61 
+2026-12-17 22:48:08.482663: Current learning rate: 0.00528 
+2026-12-17 22:52:03.549750: train_loss -0.8453 
+2026-12-17 22:52:03.550369: val_loss -0.8276 
+2026-12-17 22:52:03.550531: Pseudo dice [np.float32(0.9243), np.float32(0.9022), np.float32(0.8952)] 
+2026-12-17 22:52:03.550674: Epoch time: 235.07 s 
+2026-12-17 22:52:05.290812: P2P GPU time so far (all sessions): 4.070 h 
+2026-12-17 22:52:05.292384:  
+2026-12-17 22:52:05.292537: Epoch 62 
+2026-12-17 22:52:05.292679: Current learning rate: 0.0052 
+2026-12-17 22:56:00.293080: train_loss -0.8355 
+2026-12-17 22:56:00.293705: val_loss -0.8506 
+2026-12-17 22:56:00.293890: Pseudo dice [np.float32(0.9359), np.float32(0.9159), np.float32(0.9133)] 
+2026-12-17 22:56:00.294059: Epoch time: 235.0 s 
+2026-12-17 22:56:02.015741: P2P GPU time so far (all sessions): 4.135 h 
+2026-12-17 22:56:02.017278:  
+2026-12-17 22:56:02.017484: Epoch 63 
+2026-12-17 22:56:02.017629: Current learning rate: 0.00512 
+2026-12-17 22:59:56.881479: train_loss -0.8342 
+2026-12-17 22:59:56.882125: val_loss -0.8446 
+2026-12-17 22:59:56.882565: Pseudo dice [np.float32(0.9317), np.float32(0.8939), np.float32(0.9053)] 
+2026-12-17 22:59:56.882738: Epoch time: 234.87 s 
+2026-12-17 22:59:58.602953: P2P GPU time so far (all sessions): 4.201 h 
+2026-12-17 22:59:58.604432:  
+2026-12-17 22:59:58.604710: Epoch 64 
+2026-12-17 22:59:58.604873: Current learning rate: 0.00504 
+2026-12-17 23:03:54.120043: train_loss -0.8313 
+2026-12-17 23:03:54.120632: val_loss -0.857 
+2026-12-17 23:03:54.120816: Pseudo dice [np.float32(0.9395), np.float32(0.9341), np.float32(0.9172)] 
+2026-12-17 23:03:54.120973: Epoch time: 235.52 s 
+2026-12-17 23:03:54.488205: Yayy! New best EMA pseudo Dice: 0.9176999926567078 
+2026-12-17 23:03:56.285678: P2P GPU time so far (all sessions): 4.267 h 
+2026-12-17 23:03:56.286965:  
+2026-12-17 23:03:56.287163: Epoch 65 
+2026-12-17 23:03:56.287394: Current learning rate: 0.00496 
+2026-12-17 23:07:51.388428: train_loss -0.8398 
+2026-12-17 23:07:51.389303: val_loss -0.8579 
+2026-12-17 23:07:51.389628: Pseudo dice [np.float32(0.9279), np.float32(0.9376), np.float32(0.9099)] 
+2026-12-17 23:07:51.389947: Epoch time: 235.1 s 
+2026-12-17 23:07:51.734843: Yayy! New best EMA pseudo Dice: 0.91839998960495 
+2026-12-17 23:07:54.129921: P2P GPU time so far (all sessions): 4.333 h 
+2026-12-17 23:07:54.131207:  
+2026-12-17 23:07:54.131546: Epoch 66 
+2026-12-17 23:07:54.131688: Current learning rate: 0.00487 
+2026-12-17 23:11:49.004507: train_loss -0.8536 
+2026-12-17 23:11:49.005336: val_loss -0.8777 
+2026-12-17 23:11:49.005743: Pseudo dice [np.float32(0.9375), np.float32(0.9333), np.float32(0.9053)] 
+2026-12-17 23:11:49.006217: Epoch time: 234.87 s 
+2026-12-17 23:11:49.363089: Yayy! New best EMA pseudo Dice: 0.9190999865531921 
+2026-12-17 23:11:51.043961: P2P GPU time so far (all sessions): 4.399 h 
+2026-12-17 23:11:51.045589:  
+2026-12-17 23:11:51.046016: Epoch 67 
+2026-12-17 23:11:51.046211: Current learning rate: 0.00479 
+2026-12-17 23:15:46.574581: train_loss -0.8521 
+2026-12-17 23:15:46.575171: val_loss -0.8572 
+2026-12-17 23:15:46.575429: Pseudo dice [np.float32(0.9336), np.float32(0.9307), np.float32(0.9139)] 
+2026-12-17 23:15:46.575591: Epoch time: 235.53 s 
+2026-12-17 23:15:46.914166: Yayy! New best EMA pseudo Dice: 0.9197999835014343 
+2026-12-17 23:15:48.731169: P2P GPU time so far (all sessions): 4.465 h 
+2026-12-17 23:15:48.732679:  
+2026-12-17 23:15:48.732994: Epoch 68 
+2026-12-17 23:15:48.733240: Current learning rate: 0.00471 
+2026-12-17 23:19:43.824141: train_loss -0.867 
+2026-12-17 23:19:43.825099: val_loss -0.8659 
+2026-12-17 23:19:43.825688: Pseudo dice [np.float32(0.9382), np.float32(0.9255), np.float32(0.9077)] 
+2026-12-17 23:19:43.826087: Epoch time: 235.09 s 
+2026-12-17 23:19:44.162574: Yayy! New best EMA pseudo Dice: 0.920199990272522 
+2026-12-17 23:19:45.952377: P2P GPU time so far (all sessions): 4.531 h 
+2026-12-17 23:19:45.953918:  
+2026-12-17 23:19:45.954342: Epoch 69 
+2026-12-17 23:19:45.954501: Current learning rate: 0.00463 
+2026-12-17 23:23:41.028108: train_loss -0.852 
+2026-12-17 23:23:41.028695: val_loss -0.8524 
+2026-12-17 23:23:41.029202: Pseudo dice [np.float32(0.938), np.float32(0.9217), np.float32(0.9118)] 
+2026-12-17 23:23:41.029492: Epoch time: 235.08 s 
+2026-12-17 23:23:41.405458: Yayy! New best EMA pseudo Dice: 0.9205999970436096 
+2026-12-17 23:23:43.283719: P2P GPU time so far (all sessions): 4.597 h 
+2026-12-17 23:23:43.285179:  
+2026-12-17 23:23:43.285521: Epoch 70 
+2026-12-17 23:23:43.285748: Current learning rate: 0.00455 
+2026-12-17 23:27:38.484305: train_loss -0.8592 
+2026-12-17 23:27:38.485140: val_loss -0.86 
+2026-12-17 23:27:38.485444: Pseudo dice [np.float32(0.925), np.float32(0.9319), np.float32(0.9105)] 
+2026-12-17 23:27:38.485631: Epoch time: 235.2 s 
+2026-12-17 23:27:38.833841: Yayy! New best EMA pseudo Dice: 0.920799970626831 
+2026-12-17 23:27:40.616819: P2P GPU time so far (all sessions): 4.663 h 
+2026-12-17 23:27:40.618172:  
+2026-12-17 23:27:40.618378: Epoch 71 
+2026-12-17 23:27:40.618596: Current learning rate: 0.00447 
+2026-12-17 23:31:35.827450: train_loss -0.8642 
+2026-12-17 23:31:35.828327: val_loss -0.871 
+2026-12-17 23:31:35.828537: Pseudo dice [np.float32(0.9358), np.float32(0.9433), np.float32(0.9149)] 
+2026-12-17 23:31:35.828696: Epoch time: 235.21 s 
+2026-12-17 23:31:36.167074: Yayy! New best EMA pseudo Dice: 0.9218000173568726 
+2026-12-17 23:31:37.930047: P2P GPU time so far (all sessions): 4.729 h 
+2026-12-17 23:31:37.931574:  
+2026-12-17 23:31:37.931826: Epoch 72 
+2026-12-17 23:31:37.932067: Current learning rate: 0.00438 
+2026-12-17 23:35:32.495272: train_loss -0.8566 
+2026-12-17 23:35:32.495736: val_loss -0.8728 
+2026-12-17 23:35:32.495899: Pseudo dice [np.float32(0.9429), np.float32(0.9441), np.float32(0.9297)] 
+2026-12-17 23:35:32.496161: Epoch time: 234.56 s 
+2026-12-17 23:35:32.843543: Yayy! New best EMA pseudo Dice: 0.9235000014305115 
+2026-12-17 23:35:34.606176: P2P GPU time so far (all sessions): 4.794 h 
+2026-12-17 23:35:34.607705:  
+2026-12-17 23:35:34.607932: Epoch 73 
+2026-12-17 23:35:34.608221: Current learning rate: 0.0043 
+2026-12-17 23:39:29.563801: train_loss -0.8457 
+2026-12-17 23:39:29.564495: val_loss -0.8357 
+2026-12-17 23:39:29.564787: Pseudo dice [np.float32(0.9361), np.float32(0.9304), np.float32(0.9127)] 
+2026-12-17 23:39:29.564952: Epoch time: 234.96 s 
+2026-12-17 23:39:29.922349: Yayy! New best EMA pseudo Dice: 0.923799991607666 
+2026-12-17 23:39:31.679582: P2P GPU time so far (all sessions): 4.860 h 
+2026-12-17 23:39:31.681089:  
+2026-12-17 23:39:31.681520: Epoch 74 
+2026-12-17 23:39:31.681673: Current learning rate: 0.00422 
+2026-12-17 23:43:27.111413: train_loss -0.8523 
+2026-12-17 23:43:27.112018: val_loss -0.8469 
+2026-12-17 23:43:27.112409: Pseudo dice [np.float32(0.9434), np.float32(0.9171), np.float32(0.9098)] 
+2026-12-17 23:43:27.112805: Epoch time: 235.43 s 
+2026-12-17 23:43:28.871444: P2P GPU time so far (all sessions): 4.926 h 
+2026-12-17 23:43:28.873076:  
+2026-12-17 23:43:28.873375: Epoch 75 
+2026-12-17 23:43:28.873525: Current learning rate: 0.00414 
+2026-12-17 23:47:24.060741: train_loss -0.8493 
+2026-12-17 23:47:24.061362: val_loss -0.8695 
+2026-12-17 23:47:24.061723: Pseudo dice [np.float32(0.9231), np.float32(0.9453), np.float32(0.9089)] 
+2026-12-17 23:47:24.062135: Epoch time: 235.19 s 
+2026-12-17 23:47:24.405925: Yayy! New best EMA pseudo Dice: 0.9240000247955322 
+2026-12-17 23:47:26.146049: P2P GPU time so far (all sessions): 4.992 h 
+2026-12-17 23:47:26.147537:  
+2026-12-17 23:47:26.147774: Epoch 76 
+2026-12-17 23:47:26.147979: Current learning rate: 0.00405 
+2026-12-17 23:51:21.758347: train_loss -0.8432 
+2026-12-17 23:51:21.759013: val_loss -0.868 
+2026-12-17 23:51:21.759535: Pseudo dice [np.float32(0.9412), np.float32(0.9378), np.float32(0.9248)] 
+2026-12-17 23:51:21.759977: Epoch time: 235.61 s 
+2026-12-17 23:51:22.118953: Yayy! New best EMA pseudo Dice: 0.925000011920929 
+2026-12-17 23:51:23.857844: P2P GPU time so far (all sessions): 5.058 h 
+2026-12-17 23:51:23.859342:  
+2026-12-17 23:51:23.859585: Epoch 77 
+2026-12-17 23:51:23.859962: Current learning rate: 0.00397 
+2026-12-17 23:55:19.688054: train_loss -0.862 
+2026-12-17 23:55:19.688676: val_loss -0.8729 
+2026-12-17 23:55:19.689034: Pseudo dice [np.float32(0.9431), np.float32(0.9389), np.float32(0.9121)] 
+2026-12-17 23:55:19.689346: Epoch time: 235.83 s 
+2026-12-17 23:55:20.055242: Yayy! New best EMA pseudo Dice: 0.9257000088691711 
+2026-12-17 23:55:21.848861: P2P GPU time so far (all sessions): 5.124 h 
+2026-12-17 23:55:21.851087:  
+2026-12-17 23:55:21.851662: Epoch 78 
+2026-12-17 23:55:21.851995: Current learning rate: 0.00389 
+2026-12-17 23:59:17.915606: train_loss -0.8525 
+2026-12-17 23:59:17.916356: val_loss -0.8472 
+2026-12-17 23:59:17.916612: Pseudo dice [np.float32(0.9398), np.float32(0.9336), np.float32(0.918)] 
+2026-12-17 23:59:17.916792: Epoch time: 236.07 s 
+2026-12-17 23:59:18.253372: Yayy! New best EMA pseudo Dice: 0.9261999726295471 
+2026-12-17 23:59:20.038812: P2P GPU time so far (all sessions): 5.190 h 
+2026-12-17 23:59:20.040240:  
+2026-12-17 23:59:20.040585: Epoch 79 
+2026-12-17 23:59:20.040828: Current learning rate: 0.0038 
+2026-12-18 00:03:15.870495: train_loss -0.8658 
+2026-12-18 00:03:15.870969: val_loss -0.8717 
+2026-12-18 00:03:15.871131: Pseudo dice [np.float32(0.9456), np.float32(0.9345), np.float32(0.9148)] 
+2026-12-18 00:03:15.871328: Epoch time: 235.83 s 
+2026-12-18 00:03:16.220148: Yayy! New best EMA pseudo Dice: 0.9266999959945679 
+2026-12-18 00:03:17.940819: P2P GPU time so far (all sessions): 5.256 h 
+2026-12-18 00:03:17.942108:  
+2026-12-18 00:03:17.942299: Epoch 80 
+2026-12-18 00:03:17.942451: Current learning rate: 0.00372 
+2026-12-18 00:07:13.544770: train_loss -0.8625 
+2026-12-18 00:07:13.545456: val_loss -0.8576 
+2026-12-18 00:07:13.545617: Pseudo dice [np.float32(0.9448), np.float32(0.937), np.float32(0.9188)] 
+2026-12-18 00:07:13.545861: Epoch time: 235.6 s 
+2026-12-18 00:07:13.895333: Yayy! New best EMA pseudo Dice: 0.9273999929428101 
+2026-12-18 00:07:15.676477: P2P GPU time so far (all sessions): 5.322 h 
+2026-12-18 00:07:15.678134:  
+2026-12-18 00:07:15.678414: Epoch 81 
+2026-12-18 00:07:15.678580: Current learning rate: 0.00364 
+2026-12-18 00:11:11.359365: train_loss -0.864 
+2026-12-18 00:11:11.360006: val_loss -0.8539 
+2026-12-18 00:11:11.360315: Pseudo dice [np.float32(0.936), np.float32(0.9332), np.float32(0.9194)] 
+2026-12-18 00:11:11.360779: Epoch time: 235.68 s 
+2026-12-18 00:11:11.725203: Yayy! New best EMA pseudo Dice: 0.9276000261306763 
+2026-12-18 00:11:13.430903: P2P GPU time so far (all sessions): 5.389 h 
+2026-12-18 00:11:13.432709:  
+2026-12-18 00:11:13.432863: Epoch 82 
+2026-12-18 00:11:13.433049: Current learning rate: 0.00355 
+2026-12-18 00:15:09.322818: train_loss -0.8568 
+2026-12-18 00:15:09.323778: val_loss -0.879 
+2026-12-18 00:15:09.324207: Pseudo dice [np.float32(0.9305), np.float32(0.9381), np.float32(0.9145)] 
+2026-12-18 00:15:09.324595: Epoch time: 235.89 s 
+2026-12-18 00:15:09.677509: Yayy! New best EMA pseudo Dice: 0.9276000261306763 
+2026-12-18 00:15:11.411411: P2P GPU time so far (all sessions): 5.455 h 
+2026-12-18 00:15:11.412925:  
+2026-12-18 00:15:11.413435: Epoch 83 
+2026-12-18 00:15:11.413640: Current learning rate: 0.00347 
+2026-12-18 00:19:06.036608: train_loss -0.8471 
+2026-12-18 00:19:06.037350: val_loss -0.8352 
+2026-12-18 00:19:06.037677: Pseudo dice [np.float32(0.9449), np.float32(0.9257), np.float32(0.912)] 
+2026-12-18 00:19:06.037913: Epoch time: 234.62 s 
+2026-12-18 00:19:07.697113: P2P GPU time so far (all sessions): 5.520 h 
+2026-12-18 00:19:07.698429:  
+2026-12-18 00:19:07.698624: Epoch 84 
+2026-12-18 00:19:07.698783: Current learning rate: 0.00338 
+2026-12-18 00:23:03.064048: train_loss -0.8672 
+2026-12-18 00:23:03.064635: val_loss -0.8812 
+2026-12-18 00:23:03.064817: Pseudo dice [np.float32(0.9421), np.float32(0.9455), np.float32(0.9192)] 
+2026-12-18 00:23:03.065083: Epoch time: 235.37 s 
+2026-12-18 00:23:03.421738: Yayy! New best EMA pseudo Dice: 0.9283999800682068 
+2026-12-18 00:23:05.129006: P2P GPU time so far (all sessions): 5.586 h 
+2026-12-18 00:23:05.130708:  
+2026-12-18 00:23:05.131076: Epoch 85 
+2026-12-18 00:23:05.131286: Current learning rate: 0.0033 
+2026-12-18 00:27:00.277466: train_loss -0.8594 
+2026-12-18 00:27:00.277887: val_loss -0.858 
+2026-12-18 00:27:00.278036: Pseudo dice [np.float32(0.9343), np.float32(0.9274), np.float32(0.9251)] 
+2026-12-18 00:27:00.278275: Epoch time: 235.15 s 
+2026-12-18 00:27:00.609081: Yayy! New best EMA pseudo Dice: 0.9284999966621399 
+2026-12-18 00:27:02.334242: P2P GPU time so far (all sessions): 5.652 h 
+2026-12-18 00:27:02.335570:  
+2026-12-18 00:27:02.335809: Epoch 86 
+2026-12-18 00:27:02.335977: Current learning rate: 0.00321 
+2026-12-18 00:30:57.842235: train_loss -0.8574 
+2026-12-18 00:30:57.843000: val_loss -0.8894 
+2026-12-18 00:30:57.843262: Pseudo dice [np.float32(0.945), np.float32(0.9423), np.float32(0.9143)] 
+2026-12-18 00:30:57.843440: Epoch time: 235.51 s 
+2026-12-18 00:30:58.186994: Yayy! New best EMA pseudo Dice: 0.9290000200271606 
+2026-12-18 00:30:59.859673: P2P GPU time so far (all sessions): 5.718 h 
+2026-12-18 00:30:59.860911:  
+2026-12-18 00:30:59.861040: Epoch 87 
+2026-12-18 00:30:59.861238: Current learning rate: 0.00313 
+2026-12-18 00:34:54.763072: train_loss -0.8673 
+2026-12-18 00:34:54.763638: val_loss -0.8649 
+2026-12-18 00:34:54.763998: Pseudo dice [np.float32(0.94), np.float32(0.9384), np.float32(0.9095)] 
+2026-12-18 00:34:54.764329: Epoch time: 234.9 s 
+2026-12-18 00:34:55.118273: Yayy! New best EMA pseudo Dice: 0.9290000200271606 
+2026-12-18 00:34:56.803517: P2P GPU time so far (all sessions): 5.784 h 
+2026-12-18 00:34:56.804868:  
+2026-12-18 00:34:56.805093: Epoch 88 
+2026-12-18 00:34:56.805303: Current learning rate: 0.00304 
+2026-12-18 00:38:52.347949: train_loss -0.8531 
+2026-12-18 00:38:52.348701: val_loss -0.843 
+2026-12-18 00:38:52.348894: Pseudo dice [np.float32(0.9417), np.float32(0.9312), np.float32(0.9098)] 
+2026-12-18 00:38:52.349085: Epoch time: 235.54 s 
+2026-12-18 00:38:54.040275: P2P GPU time so far (all sessions): 5.850 h 
+2026-12-18 00:38:54.041581:  
+2026-12-18 00:38:54.041914: Epoch 89 
+2026-12-18 00:38:54.042059: Current learning rate: 0.00296 
+2026-12-18 00:42:49.129853: train_loss -0.8653 
+2026-12-18 00:42:49.130654: val_loss -0.8819 
+2026-12-18 00:42:49.130975: Pseudo dice [np.float32(0.945), np.float32(0.9403), np.float32(0.9161)] 
+2026-12-18 00:42:49.131149: Epoch time: 235.09 s 
+2026-12-18 00:42:49.466918: Yayy! New best EMA pseudo Dice: 0.9294000267982483 
+2026-12-18 00:42:51.263224: P2P GPU time so far (all sessions): 5.916 h 
+2026-12-18 00:42:51.264673:  
+2026-12-18 00:42:51.264998: Epoch 90 
+2026-12-18 00:42:51.265172: Current learning rate: 0.00287 
+2026-12-18 00:46:46.496798: train_loss -0.8678 
+2026-12-18 00:46:46.497452: val_loss -0.8663 
+2026-12-18 00:46:46.497735: Pseudo dice [np.float32(0.9432), np.float32(0.9467), np.float32(0.9206)] 
+2026-12-18 00:46:46.497895: Epoch time: 235.23 s 
+2026-12-18 00:46:46.829155: Yayy! New best EMA pseudo Dice: 0.9301000237464905 
+2026-12-18 00:46:48.504007: P2P GPU time so far (all sessions): 5.982 h 
+2026-12-18 00:46:48.505396:  
+2026-12-18 00:46:48.505618: Epoch 91 
+2026-12-18 00:46:48.506013: Current learning rate: 0.00279 
+2026-12-18 00:50:44.527462: train_loss -0.862 
+2026-12-18 00:50:44.528266: val_loss -0.8728 
+2026-12-18 00:50:44.528629: Pseudo dice [np.float32(0.9384), np.float32(0.9293), np.float32(0.907)] 
+2026-12-18 00:50:44.528939: Epoch time: 236.02 s 
+2026-12-18 00:50:46.209409: P2P GPU time so far (all sessions): 6.048 h 
+2026-12-18 00:50:46.210818:  
+2026-12-18 00:50:46.211074: Epoch 92 
+2026-12-18 00:50:46.211392: Current learning rate: 0.0027 
+2026-12-18 00:54:41.484106: train_loss -0.8704 
+2026-12-18 00:54:41.484673: val_loss -0.8661 
+2026-12-18 00:54:41.485083: Pseudo dice [np.float32(0.941), np.float32(0.924), np.float32(0.924)] 
+2026-12-18 00:54:41.485353: Epoch time: 235.27 s 
+2026-12-18 00:54:43.230030: P2P GPU time so far (all sessions): 6.114 h 
+2026-12-18 00:54:43.231463:  
+2026-12-18 00:54:43.231621: Epoch 93 
+2026-12-18 00:54:43.232001: Current learning rate: 0.00261 
+2026-12-18 00:58:38.804567: train_loss -0.8748 
+2026-12-18 00:58:38.805147: val_loss -0.8704 
+2026-12-18 00:58:38.805551: Pseudo dice [np.float32(0.9443), np.float32(0.943), np.float32(0.905)] 
+2026-12-18 00:58:38.805735: Epoch time: 235.57 s 
+2026-12-18 00:58:41.185670: P2P GPU time so far (all sessions): 6.180 h 
+2026-12-18 00:58:41.186952:  
+2026-12-18 00:58:41.187086: Epoch 94 
+2026-12-18 00:58:41.187338: Current learning rate: 0.00252 
+2026-12-18 01:02:36.314007: train_loss -0.8635 
+2026-12-18 01:02:36.314482: val_loss -0.8583 
+2026-12-18 01:02:36.314774: Pseudo dice [np.float32(0.9383), np.float32(0.9268), np.float32(0.9202)] 
+2026-12-18 01:02:36.315338: Epoch time: 235.13 s 
+2026-12-18 01:02:37.984708: P2P GPU time so far (all sessions): 6.245 h 
+2026-12-18 01:02:37.986078:  
+2026-12-18 01:02:37.986336: Epoch 95 
+2026-12-18 01:02:37.986516: Current learning rate: 0.00244 
+2026-12-18 01:06:33.574128: train_loss -0.8646 
+2026-12-18 01:06:33.574645: val_loss -0.8559 
+2026-12-18 01:06:33.574799: Pseudo dice [np.float32(0.9347), np.float32(0.9389), np.float32(0.9264)] 
+2026-12-18 01:06:33.574941: Epoch time: 235.59 s 
+2026-12-18 01:06:35.291270: P2P GPU time so far (all sessions): 6.311 h 
+2026-12-18 01:06:35.292617:  
+2026-12-18 01:06:35.292824: Epoch 96 
+2026-12-18 01:06:35.292972: Current learning rate: 0.00235 
+2026-12-18 01:10:29.884312: train_loss -0.8661 
+2026-12-18 01:10:29.884776: val_loss -0.8552 
+2026-12-18 01:10:29.885136: Pseudo dice [np.float32(0.9422), np.float32(0.923), np.float32(0.9159)] 
+2026-12-18 01:10:29.885401: Epoch time: 234.59 s 
+2026-12-18 01:10:31.664459: P2P GPU time so far (all sessions): 6.377 h 
+2026-12-18 01:10:31.665982:  
+2026-12-18 01:10:31.666165: Epoch 97 
+2026-12-18 01:10:31.666605: Current learning rate: 0.00226 
+2026-12-18 01:14:26.066725: train_loss -0.8603 
+2026-12-18 01:14:26.067486: val_loss -0.8857 
+2026-12-18 01:14:26.067730: Pseudo dice [np.float32(0.9459), np.float32(0.9523), np.float32(0.9226)] 
+2026-12-18 01:14:26.067932: Epoch time: 234.4 s 
+2026-12-18 01:14:26.396799: Yayy! New best EMA pseudo Dice: 0.9307000041007996 
+2026-12-18 01:14:28.033074: P2P GPU time so far (all sessions): 6.443 h 
+2026-12-18 01:14:28.034405:  
+2026-12-18 01:14:28.034680: Epoch 98 
+2026-12-18 01:14:28.034863: Current learning rate: 0.00217 
+2026-12-18 01:18:22.642463: train_loss -0.8636 
+2026-12-18 01:18:22.643092: val_loss -0.8889 
+2026-12-18 01:18:22.643346: Pseudo dice [np.float32(0.9441), np.float32(0.9289), np.float32(0.924)] 
+2026-12-18 01:18:22.643610: Epoch time: 234.61 s 
+2026-12-18 01:18:22.978247: Yayy! New best EMA pseudo Dice: 0.930899977684021 
+2026-12-18 01:18:24.690293: P2P GPU time so far (all sessions): 6.508 h 
+2026-12-18 01:18:24.691620:  
+2026-12-18 01:18:24.691770: Epoch 99 
+2026-12-18 01:18:24.691958: Current learning rate: 0.00208 
+2026-12-18 01:22:18.747728: train_loss -0.8762 
+2026-12-18 01:22:18.748498: val_loss -0.8872 
+2026-12-18 01:22:18.748661: Pseudo dice [np.float32(0.9444), np.float32(0.939), np.float32(0.9188)] 
+2026-12-18 01:22:18.748903: Epoch time: 234.06 s 
+2026-12-18 01:22:19.102990: Yayy! New best EMA pseudo Dice: 0.9312000274658203 
+2026-12-18 01:22:20.792635: P2P GPU time so far (all sessions): 6.574 h 
+2026-12-18 01:22:20.794083:  
+2026-12-18 01:22:20.794374: Epoch 100 
+2026-12-18 01:22:20.794814: Current learning rate: 0.00199 
+2026-12-18 01:26:14.793418: train_loss -0.8678 
+2026-12-18 01:26:14.794015: val_loss -0.8572 
+2026-12-18 01:26:14.794260: Pseudo dice [np.float32(0.941), np.float32(0.9357), np.float32(0.9087)] 
+2026-12-18 01:26:14.794611: Epoch time: 234.0 s 
+2026-12-18 01:26:16.516845: P2P GPU time so far (all sessions): 6.639 h 
+2026-12-18 01:26:16.518093:  
+2026-12-18 01:26:16.518333: Epoch 101 
+2026-12-18 01:26:16.518562: Current learning rate: 0.0019 
+2026-12-18 01:30:11.224039: train_loss -0.8735 
+2026-12-18 01:30:11.224849: val_loss -0.8941 
+2026-12-18 01:30:11.225033: Pseudo dice [np.float32(0.9396), np.float32(0.9588), np.float32(0.9181)] 
+2026-12-18 01:30:11.225245: Epoch time: 234.71 s 
+2026-12-18 01:30:11.577899: Yayy! New best EMA pseudo Dice: 0.9316999912261963 
+2026-12-18 01:30:13.290496: P2P GPU time so far (all sessions): 6.705 h 
+2026-12-18 01:30:13.292116:  
+2026-12-18 01:30:13.292520: Epoch 102 
+2026-12-18 01:30:13.292669: Current learning rate: 0.00181 
+2026-12-18 01:34:07.781482: train_loss -0.8594 
+2026-12-18 01:34:07.781920: val_loss -0.8783 
+2026-12-18 01:34:07.782075: Pseudo dice [np.float32(0.9396), np.float32(0.9263), np.float32(0.9103)] 
+2026-12-18 01:34:07.782390: Epoch time: 234.49 s 
+2026-12-18 01:34:09.520415: P2P GPU time so far (all sessions): 6.771 h 
+2026-12-18 01:34:09.521843:  
+2026-12-18 01:34:09.522310: Epoch 103 
+2026-12-18 01:34:09.522526: Current learning rate: 0.00172 
+2026-12-18 01:38:04.620505: train_loss -0.8691 
+2026-12-18 01:38:04.621379: val_loss -0.8665 
+2026-12-18 01:38:04.621550: Pseudo dice [np.float32(0.9427), np.float32(0.9277), np.float32(0.915)] 
+2026-12-18 01:38:04.621706: Epoch time: 235.1 s 
+2026-12-18 01:38:06.279874: P2P GPU time so far (all sessions): 6.837 h 
+2026-12-18 01:38:06.281171:  
+2026-12-18 01:38:06.281374: Epoch 104 
+2026-12-18 01:38:06.281630: Current learning rate: 0.00163 
+2026-12-18 01:42:01.285803: train_loss -0.8596 
+2026-12-18 01:42:01.286441: val_loss -0.8976 
+2026-12-18 01:42:01.286664: Pseudo dice [np.float32(0.947), np.float32(0.9543), np.float32(0.9235)] 
+2026-12-18 01:42:01.286868: Epoch time: 235.01 s 
+2026-12-18 01:42:01.629099: Yayy! New best EMA pseudo Dice: 0.9319000244140625 
+2026-12-18 01:42:03.320552: P2P GPU time so far (all sessions): 6.902 h 
+2026-12-18 01:42:03.321981:  
+2026-12-18 01:42:03.322355: Epoch 105 
+2026-12-18 01:42:03.322552: Current learning rate: 0.00154 
+2026-12-18 01:45:58.434100: train_loss -0.8766 
+2026-12-18 01:45:58.434577: val_loss -0.8921 
+2026-12-18 01:45:58.434743: Pseudo dice [np.float32(0.9471), np.float32(0.9518), np.float32(0.9296)] 
+2026-12-18 01:45:58.435049: Epoch time: 235.11 s 
+2026-12-18 01:45:58.795182: Yayy! New best EMA pseudo Dice: 0.9330000281333923 
+2026-12-18 01:46:00.494506: P2P GPU time so far (all sessions): 6.968 h 
+2026-12-18 01:46:00.495791:  
+2026-12-18 01:46:00.496092: Epoch 106 
+2026-12-18 01:46:00.496291: Current learning rate: 0.00145 
+2026-12-18 01:49:55.046620: train_loss -0.8633 
+2026-12-18 01:49:55.047642: val_loss -0.8967 
+2026-12-18 01:49:55.048065: Pseudo dice [np.float32(0.9449), np.float32(0.939), np.float32(0.9183)] 
+2026-12-18 01:49:55.048612: Epoch time: 234.55 s 
+2026-12-18 01:49:55.405956: Yayy! New best EMA pseudo Dice: 0.9330999851226807 
+2026-12-18 01:49:57.178991: P2P GPU time so far (all sessions): 7.034 h 
+2026-12-18 01:49:57.180504:  
+2026-12-18 01:49:57.180951: Epoch 107 
+2026-12-18 01:49:57.181114: Current learning rate: 0.00135 
+2026-12-18 01:53:51.754224: train_loss -0.8698 
+2026-12-18 01:53:51.755129: val_loss -0.8714 
+2026-12-18 01:53:51.755568: Pseudo dice [np.float32(0.9487), np.float32(0.9316), np.float32(0.9175)] 
+2026-12-18 01:53:51.755939: Epoch time: 234.57 s 
+2026-12-18 01:53:53.497007: P2P GPU time so far (all sessions): 7.100 h 
+2026-12-18 01:53:53.498401:  
+2026-12-18 01:53:53.498639: Epoch 108 
+2026-12-18 01:53:53.498819: Current learning rate: 0.00126 
+2026-12-18 01:57:47.460046: train_loss -0.8731 
+2026-12-18 01:57:47.460407: val_loss -0.8904 
+2026-12-18 01:57:47.460632: Pseudo dice [np.float32(0.9437), np.float32(0.9493), np.float32(0.9193)] 
+2026-12-18 01:57:47.461142: Epoch time: 233.96 s 
+2026-12-18 01:57:47.821618: Yayy! New best EMA pseudo Dice: 0.9334999918937683 
+2026-12-18 01:57:49.563148: P2P GPU time so far (all sessions): 7.165 h 
+2026-12-18 01:57:49.564633:  
+2026-12-18 01:57:49.564822: Epoch 109 
+2026-12-18 01:57:49.564995: Current learning rate: 0.00116 
+2026-12-18 02:01:43.599977: train_loss -0.8653 
+2026-12-18 02:01:43.600704: val_loss -0.8869 
+2026-12-18 02:01:43.601127: Pseudo dice [np.float32(0.9416), np.float32(0.936), np.float32(0.9232)] 
+2026-12-18 02:01:43.601679: Epoch time: 234.04 s 
+2026-12-18 02:01:43.972487: Yayy! New best EMA pseudo Dice: 0.9334999918937683 
+2026-12-18 02:01:45.751233: P2P GPU time so far (all sessions): 7.231 h 
+2026-12-18 02:01:45.752753:  
+2026-12-18 02:01:45.753174: Epoch 110 
+2026-12-18 02:01:45.753410: Current learning rate: 0.00107 
+2026-12-18 02:05:40.349739: train_loss -0.8697 
+2026-12-18 02:05:40.350552: val_loss -0.8694 
+2026-12-18 02:05:40.350837: Pseudo dice [np.float32(0.9432), np.float32(0.951), np.float32(0.9262)] 
+2026-12-18 02:05:40.350994: Epoch time: 234.6 s 
+2026-12-18 02:05:40.689944: Yayy! New best EMA pseudo Dice: 0.9341999888420105 
+2026-12-18 02:05:42.462381: P2P GPU time so far (all sessions): 7.297 h 
+2026-12-18 02:05:42.463830:  
+2026-12-18 02:05:42.463969: Epoch 111 
+2026-12-18 02:05:42.464106: Current learning rate: 0.00097 
+2026-12-18 02:09:37.077585: train_loss -0.87 
+2026-12-18 02:09:37.078370: val_loss -0.8738 
+2026-12-18 02:09:37.078555: Pseudo dice [np.float32(0.9467), np.float32(0.93), np.float32(0.9185)] 
+2026-12-18 02:09:37.078709: Epoch time: 234.61 s 
+2026-12-18 02:09:38.884361: P2P GPU time so far (all sessions): 7.362 h 
+2026-12-18 02:09:38.885774:  
+2026-12-18 02:09:38.885910: Epoch 112 
+2026-12-18 02:09:38.886048: Current learning rate: 0.00087 
+2026-12-18 02:13:33.081592: train_loss -0.8637 
+2026-12-18 02:13:33.082310: val_loss -0.8803 
+2026-12-18 02:13:33.082487: Pseudo dice [np.float32(0.9422), np.float32(0.9466), np.float32(0.9274)] 
+2026-12-18 02:13:33.082631: Epoch time: 234.2 s 
+2026-12-18 02:13:33.429020: Yayy! New best EMA pseudo Dice: 0.9344000220298767 
+2026-12-18 02:13:35.133884: P2P GPU time so far (all sessions): 7.428 h 
+2026-12-18 02:13:35.135282:  
+2026-12-18 02:13:35.135423: Epoch 113 
+2026-12-18 02:13:35.135600: Current learning rate: 0.00078 
+2026-12-18 02:17:29.376143: train_loss -0.8674 
+2026-12-18 02:17:29.376849: val_loss -0.8703 
+2026-12-18 02:17:29.377009: Pseudo dice [np.float32(0.9423), np.float32(0.9342), np.float32(0.919)] 
+2026-12-18 02:17:29.377162: Epoch time: 234.24 s 
+2026-12-18 02:17:31.056495: P2P GPU time so far (all sessions): 7.494 h 
+2026-12-18 02:17:31.057950:  
+2026-12-18 02:17:31.058153: Epoch 114 
+2026-12-18 02:17:31.058485: Current learning rate: 0.00067 
+2026-12-18 02:21:26.553393: train_loss -0.8777 
+2026-12-18 02:21:26.553946: val_loss -0.8684 
+2026-12-18 02:21:26.554138: Pseudo dice [np.float32(0.9448), np.float32(0.9462), np.float32(0.926)] 
+2026-12-18 02:21:26.554456: Epoch time: 235.5 s 
+2026-12-18 02:21:26.902219: Yayy! New best EMA pseudo Dice: 0.9345999956130981 
+2026-12-18 02:21:28.564948: P2P GPU time so far (all sessions): 7.559 h 
+2026-12-18 02:21:28.566208:  
+2026-12-18 02:21:28.566390: Epoch 115 
+2026-12-18 02:21:28.566823: Current learning rate: 0.00057 
+2026-12-18 02:25:23.627334: train_loss -0.8757 
+2026-12-18 02:25:23.628039: val_loss -0.8601 
+2026-12-18 02:25:23.628310: Pseudo dice [np.float32(0.9439), np.float32(0.9429), np.float32(0.9246)] 
+2026-12-18 02:25:23.628483: Epoch time: 235.06 s 
+2026-12-18 02:25:23.974926: Yayy! New best EMA pseudo Dice: 0.9348999857902527 
+2026-12-18 02:25:25.658451: P2P GPU time so far (all sessions): 7.625 h 
+2026-12-18 02:25:25.659745:  
+2026-12-18 02:25:25.660125: Epoch 116 
+2026-12-18 02:25:25.660408: Current learning rate: 0.00047 
+2026-12-18 02:29:20.772661: train_loss -0.8752 
+2026-12-18 02:29:20.773348: val_loss -0.8883 
+2026-12-18 02:29:20.773683: Pseudo dice [np.float32(0.9493), np.float32(0.9497), np.float32(0.9199)] 
+2026-12-18 02:29:20.773933: Epoch time: 235.11 s 
+2026-12-18 02:29:21.125736: Yayy! New best EMA pseudo Dice: 0.9354000091552734 
+2026-12-18 02:29:22.990635: P2P GPU time so far (all sessions): 7.691 h 
+2026-12-18 02:29:22.992465:  
+2026-12-18 02:29:22.992874: Epoch 117 
+2026-12-18 02:29:22.993029: Current learning rate: 0.00036 
+2026-12-18 02:33:18.503840: train_loss -0.8716 
+2026-12-18 02:33:18.504474: val_loss -0.8891 
+2026-12-18 02:33:18.504786: Pseudo dice [np.float32(0.9532), np.float32(0.9476), np.float32(0.9216)] 
+2026-12-18 02:33:18.504953: Epoch time: 235.51 s 
+2026-12-18 02:33:18.859659: Yayy! New best EMA pseudo Dice: 0.9358999729156494 
+2026-12-18 02:33:20.602850: P2P GPU time so far (all sessions): 7.757 h 
+2026-12-18 02:33:20.604736:  
+2026-12-18 02:33:20.605058: Epoch 118 
+2026-12-18 02:33:20.605266: Current learning rate: 0.00025 
+2026-12-18 02:37:15.957598: train_loss -0.8803 
+2026-12-18 02:37:15.958417: val_loss -0.8826 
+2026-12-18 02:37:15.958729: Pseudo dice [np.float32(0.9407), np.float32(0.9531), np.float32(0.9297)] 
+2026-12-18 02:37:15.958964: Epoch time: 235.35 s 
+2026-12-18 02:37:16.306372: Yayy! New best EMA pseudo Dice: 0.9363999962806702 
+2026-12-18 02:37:18.041474: P2P GPU time so far (all sessions): 7.823 h 
+2026-12-18 02:37:18.042866:  
+2026-12-18 02:37:18.043080: Epoch 119 
+2026-12-18 02:37:18.043267: Current learning rate: 0.00013 
+2026-12-18 02:41:13.177134: train_loss -0.8814 
+2026-12-18 02:41:13.177707: val_loss -0.8875 
+2026-12-18 02:41:13.177867: Pseudo dice [np.float32(0.9481), np.float32(0.9567), np.float32(0.9253)] 
+2026-12-18 02:41:13.178188: Epoch time: 235.14 s 
+2026-12-18 02:41:13.178455: Yayy! New best EMA pseudo Dice: 0.9370999932289124 
+2026-12-18 02:41:14.861856: P2P GPU time so far (all sessions): 7.889 h 
+2026-12-18 02:41:15.425185: Training done. 
+2026-12-18 02:41:15.425830: P2P training finished; total GPU time 7.889 h 
+2026-12-18 02:41:15.426887: P2P_SKIP_VAL=1: skipping full-volume validation 

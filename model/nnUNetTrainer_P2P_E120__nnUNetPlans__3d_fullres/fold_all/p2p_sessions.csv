@@ -1,0 +1,2 @@
+session_id,host,gpu,start_iso,end_iso,duration_h,start_epoch,epochs_completed_total,status
+1,13106c6ee572,Tesla T4,2026-12-17T18:47:54,2026-12-18T02:41:15,7.8891,0,120,finished

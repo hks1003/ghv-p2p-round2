@@ -1,0 +1,6 @@
+*.pth
+*.zip
+*.nii
+*.nii.gz
+__pycache__/
+release_asset/
